@@ -1,5 +1,5 @@
-import React from 'react';
-import { Edit2, Trash2, ArrowUp, ArrowDown, Inbox } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Edit2, Trash2, ArrowUp, ArrowDown, Inbox, MoreVertical } from 'lucide-react';
 import { formatFollowers } from './StatsOverview';
 
 export default function CreatorTable({
@@ -11,6 +11,8 @@ export default function CreatorTable({
   onDeleteClick,
 }) {
   const { page, limit, sortBy, order } = urlState;
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const menuRef = useRef(null);
   const creators = data.filter((creator) =>
     creator &&
     typeof creator.id === 'string' &&
@@ -53,6 +55,19 @@ export default function CreatorTable({
   const handleLimitChange = (e) => {
     updateUrlState({ limit: Number(e.target.value), page: 1 });
   };
+
+  useEffect(() => {
+    if (!openMenuId) return;
+
+    const handleDocumentClick = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setOpenMenuId(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleDocumentClick);
+    return () => document.removeEventListener('mousedown', handleDocumentClick);
+  }, [openMenuId]);
 
   if (creators.length === 0) {
     return (
@@ -126,7 +141,7 @@ export default function CreatorTable({
                 aria-sort={sortBy === 'engagementRate' ? (order === 'asc' ? 'ascending' : 'descending') : 'none'}
               >
                 <div className="flex items-center gap-1.5">
-                  Engagement {renderSortIcon('engagementRate')}
+                  Engagement Rate {renderSortIcon('engagementRate')}
                 </div>
               </th>
               <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-slate-400 select-none" role="columnheader">Status</th>
@@ -169,27 +184,53 @@ export default function CreatorTable({
 
                 {/* Row actions */}
                 <td className="px-6 py-4 align-middle">
-                  <div className="flex items-center justify-center gap-1.5">
+                  <div
+                    className="relative flex items-center justify-center"
+                    ref={openMenuId === creator.id ? menuRef : null}
+                  >
                     <button
                       type="button"
                       className="btn-icon"
-                      title="Edit Creator"
-                      aria-label={`Edit ${creator.name}`}
+                      title="Creator actions"
+                      aria-label={`Open actions menu for ${creator.name}`}
                       disabled={creator.id.startsWith('temp-')}
-                      onClick={() => onEditClick(creator)}
+                      aria-haspopup="menu"
+                      aria-expanded={openMenuId === creator.id}
+                      onClick={() => setOpenMenuId((currentId) => (currentId === creator.id ? null : creator.id))}
                     >
-                      <Edit2 size={14} />
+                      <MoreVertical size={15} />
                     </button>
-                    <button
-                      type="button"
-                      className="btn-icon btn-icon-danger"
-                      title="Delete Creator"
-                      aria-label={`Delete ${creator.name}`}
-                      disabled={creator.id.startsWith('temp-')}
-                      onClick={() => onDeleteClick(creator)}
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    {openMenuId === creator.id && (
+                      <div
+                        role="menu"
+                        className="absolute right-0 top-9 z-20 w-36 rounded-lg border border-white/10 bg-[#0c1222] p-1.5 shadow-xl shadow-black/40"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold text-slate-200 hover:bg-white/10"
+                          onClick={() => {
+                            setOpenMenuId(null);
+                            onEditClick(creator);
+                          }}
+                        >
+                          <Edit2 size={13} />
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold text-rose-300 hover:bg-rose-500/10"
+                          onClick={() => {
+                            setOpenMenuId(null);
+                            onDeleteClick(creator);
+                          }}
+                        >
+                          <Trash2 size={13} />
+                          Delete
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </td>
               </tr>
