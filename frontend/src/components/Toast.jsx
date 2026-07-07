@@ -15,13 +15,15 @@ function ToastItem({ toast, onClose }) {
   const Icon = type === 'success' ? CheckCircle : AlertCircle;
 
   return (
-    <div className={`glass flex items-start gap-3.5 p-4 rounded-xl shadow-2xl relative border-l-4 transition-all duration-300 transform translate-y-0 ${type === 'success' ? 'border-l-emerald-500 bg-[#0e1724]/95' : 'border-l-rose-500 bg-[#16111f]/95'}`}>
-      <Icon className={`mt-0.5 shrink-0 ${type === 'success' ? 'text-emerald-400' : 'text-rose-400'}`} size={18} />
-      <div className="flex flex-col gap-0.5 flex-1 pr-6">
-        <span className="font-bold text-sm text-slate-100">{title}</span>
-        {message && <span className="text-xs text-slate-400 leading-normal">{message}</span>}
+    <div className={`glass flex items-start gap-3.5 p-4 rounded-xl shadow-2xl relative border border-white/[0.08] border-l-4 transition-all duration-300 transform translate-y-0 ${type === 'success' ? 'border-l-emerald-500 bg-[#0c1622]/98 shadow-emerald-950/20' : 'border-l-rose-500 bg-[#170f1a]/98 shadow-rose-950/20'}`}>
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'}`}>
+        <Icon size={16} />
       </div>
-      <button type="button" className="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition-colors duration-150" onClick={() => onClose(id)}>
+      <div className="flex flex-col gap-0.5 flex-1 pr-6 pt-0.5">
+        <span className="font-bold text-xs uppercase tracking-wider text-slate-100">{title}</span>
+        {message && <span className="text-xs text-slate-400 leading-relaxed font-medium">{message}</span>}
+      </div>
+      <button type="button" className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors duration-150" onClick={() => onClose(id)}>
         <X size={14} />
       </button>
     </div>

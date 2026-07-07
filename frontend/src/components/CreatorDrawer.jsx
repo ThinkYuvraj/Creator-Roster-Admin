@@ -134,24 +134,24 @@ export default function CreatorDrawer({ isOpen, onClose, onSubmit, creator, isSu
   return (
     <>
       {/* Backdrop overlay */}
-      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300" onClick={onClose} />
 
       {/* Slide-out Drawer */}
       <div 
-        className="fixed top-0 right-0 h-full w-[450px] max-w-full bg-[#0c1222] border-l border-white/5 shadow-2xl z-50 flex flex-col transition-transform duration-300 transform translate-x-0"
+        className="fixed top-0 right-0 h-full w-[460px] max-w-full bg-gradient-to-b from-[#111928] to-[#0a0e1a] border-l border-white/[0.08] shadow-2xl z-50 flex flex-col transition-all duration-300 transform translate-x-0"
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
       >
-        <div className="flex items-center justify-between p-5 border-b border-dark-border">
-          <h2 id="drawer-title" className="text-lg font-bold text-slate-100">{creator ? 'Edit Creator Profile' : 'Register New Creator'}</h2>
+        <div className="flex items-center justify-between p-6 border-b border-white/[0.06] bg-white/[0.01]">
+          <h2 id="drawer-title" className="text-base font-bold text-slate-100 uppercase tracking-wider">{creator ? 'Edit Creator Profile' : 'Register New Creator'}</h2>
           <button type="button" className="btn-icon" onClick={onClose} aria-label="Close drawer">
             <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col h-[calc(100%-69px)]">
-          <div className="flex-1 overflow-y-auto p-5">
+          <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
             {/* Full Name */}
             <div className="form-group">
               <label htmlFor="name" className="form-label">Full Name</label>
@@ -242,38 +242,28 @@ export default function CreatorDrawer({ isOpen, onClose, onSubmit, creator, isSu
             {/* Status Select Toggle */}
             <div className="form-group">
               <label className="form-label">Roster Status</label>
-              <div className="flex items-center gap-6 bg-dark-input border border-dark-border rounded-lg p-3">
-                <div className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    id="status-active"
-                    name="status"
-                    checked={formData.status === 'active'}
-                    onChange={() => handleStatusChange('active')}
-                    className="w-4 h-4 text-brand-500 bg-slate-900 border-dark-border focus:ring-brand-500 cursor-pointer"
-                  />
-                  <label htmlFor="status-active" className="text-sm font-semibold text-slate-300 cursor-pointer">
-                    Active
-                  </label>
-                </div>
-                <div className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    id="status-inactive"
-                    name="status"
-                    checked={formData.status === 'inactive'}
-                    onChange={() => handleStatusChange('inactive')}
-                    className="w-4 h-4 text-brand-500 bg-slate-900 border-dark-border focus:ring-brand-500 cursor-pointer"
-                  />
-                  <label htmlFor="status-inactive" className="text-sm font-semibold text-slate-300 cursor-pointer">
-                    Inactive
-                  </label>
-                </div>
+              <div className="relative flex p-1 bg-[#0a0f19] border border-white/[0.06] rounded-xl select-none w-full">
+                <button
+                  type="button"
+                  onClick={() => handleStatusChange('active')}
+                  className={`flex-1 py-2.5 px-4 rounded-lg font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-1.5 ${formData.status === 'active' ? 'bg-gradient-to-r from-emerald-500/10 to-teal-500/15 border border-emerald-500/30 text-emerald-400 shadow-md shadow-emerald-500/5' : 'text-slate-400 hover:text-slate-200 border border-transparent'}`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${formData.status === 'active' ? 'bg-emerald-400 pulse-active' : 'bg-slate-400'}`} />
+                  Active
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStatusChange('inactive')}
+                  className={`flex-1 py-2.5 px-4 rounded-lg font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-1.5 ${formData.status === 'inactive' ? 'bg-white/5 border border-white/10 text-slate-200 shadow-md' : 'text-slate-400 hover:text-slate-200 border border-transparent'}`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${formData.status === 'inactive' ? 'bg-slate-400' : 'bg-slate-500'}`} />
+                  Inactive
+                </button>
               </div>
             </div>
           </div>
 
-          <div className="p-5 border-t border-dark-border bg-white/[0.01] flex items-center justify-end gap-3">
+          <div className="p-6 border-t border-white/[0.06] bg-white/[0.02] flex items-center justify-end gap-3">
             <button type="button" className="btn btn-secondary" onClick={onClose} disabled={isSubmitting}>
               Cancel
             </button>

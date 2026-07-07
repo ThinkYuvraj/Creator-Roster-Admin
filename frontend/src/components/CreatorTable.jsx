@@ -1,6 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Edit2, Trash2, ArrowUp, ArrowDown, Inbox, MoreVertical } from 'lucide-react';
+import { Edit2, Trash2, ArrowUp, ArrowDown, Inbox, MoreVertical, ChevronLeft, ChevronRight } from 'lucide-react';
 import { formatFollowers } from './StatsOverview';
+
+const getInitials = (name) => {
+  if (!name) return 'CR';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+};
+
+const getAvatarGradient = (name) => {
+  const gradients = [
+    'from-indigo-600 to-brand-500 text-indigo-100 border-indigo-400/25',
+    'from-violet-600 to-indigo-500 text-violet-100 border-violet-400/25',
+    'from-blue-600 to-brand-500 text-blue-100 border-blue-400/25',
+    'from-indigo-700 to-violet-600 text-indigo-100 border-indigo-500/25',
+    'from-brand-600 to-violet-500 text-brand-100 border-brand-500/25',
+  ];
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const index = Math.abs(hash) % gradients.length;
+  return gradients[index];
+};
 
 export default function CreatorTable({
   data = [],
@@ -150,34 +175,47 @@ export default function CreatorTable({
           </thead>
           <tbody>
             {creators.map((creator) => (
-              <tr key={creator.id} className="border-b border-dark-border hover:scale-[1.01] hover:bg-blue-800 transition-colors duration-150" style={{ opacity: creator.id.startsWith('temp-') ? 0.6 : 1 }}>
+              <tr key={creator.id} className="border-b border-dark-border hover:bg-brand-500/[0.02] transition-colors duration-200" style={{ opacity: creator.id.startsWith('temp-') ? 0.6 : 1 }}>
                 {/* Creator Profile */}
                 <td className="px-6 py-4 align-middle">
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-bold text-slate-100">{creator.name}</span>
-                    <span className="text-xs text-slate-500">{creator.email}</span>
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getAvatarGradient(creator.name)} border flex items-center justify-center font-bold text-xs shadow-md shrink-0 uppercase tracking-wider`}>
+                      {getInitials(creator.name)}
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-bold text-slate-100 hover:text-brand-400 transition-colors duration-150 cursor-pointer">{creator.name}</span>
+                      <span className="text-xs text-slate-500 font-medium">{creator.email}</span>
+                    </div>
                   </div>
                 </td>
 
                 {/* Niche Badge */}
                 <td className="px-6 py-4 align-middle">
-                  <span className="badge badge-niche">{creator.niche}</span>
+                  <span className="badge badge-niche px-3 py-1 font-bold text-[10px] uppercase rounded-md tracking-wider">{creator.niche}</span>
                 </td>
 
                 {/* Followers formatted */}
                 <td className="px-6 py-4 align-middle">
-                  <span className="font-semibold text-slate-200">{formatFollowers(creator.followerCount)}</span>
+                  <span className="font-extrabold text-slate-200 tracking-tight">{formatFollowers(creator.followerCount)}</span>
                 </td>
 
-                {/* Engagement formatted */}
+                {/* Engagement formatted with mini-chart scale */}
                 <td className="px-6 py-4 align-middle">
-                  <span className="font-semibold text-slate-200">{creator.engagementRate}%</span>
+                  <div className="flex flex-col gap-1 min-w-[100px]">
+                    <span className="font-bold text-slate-200 tracking-tight">{creator.engagementRate}%</span>
+                    <div className="w-16 bg-slate-800/80 h-1 rounded-full overflow-hidden border border-white/[0.03]">
+                      <div
+                        className="bg-gradient-to-r from-brand-500 to-indigo-400 h-full rounded-full"
+                        style={{ width: `${Math.min(100, creator.engagementRate * 8)}%` }}
+                      />
+                    </div>
+                  </div>
                 </td>
 
                 {/* Status badge */}
                 <td className="px-6 py-4 align-middle">
-                  <span className={`badge ${creator.status === 'active' ? 'badge-active' : 'badge-inactive'}`}>
-                    <span className={`w-1.5 h-1.5 rounded-full mr-2 ${creator.status === 'active' ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'}`} />
+                  <span className={`badge ${creator.status === 'active' ? 'badge-active' : 'badge-inactive'} rounded-md py-1 px-2.5 font-bold text-[9px] inline-flex items-center`}>
+                    <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${creator.status === 'active' ? 'bg-emerald-400 pulse-active' : 'bg-slate-400'}`} />
                     {creator.status}
                   </span>
                 </td>
@@ -203,7 +241,7 @@ export default function CreatorTable({
                     {openMenuId === creator.id && (
                       <div
                         role="menu"
-                        className="absolute right-0 top-9 z-20 w-36 rounded-lg border border-white/10 bg-[#0c1222] p-1.5 shadow-xl shadow-black/40"
+                        className="absolute right-0 top-9 z-20 w-36 rounded-xl border border-white/[0.08] bg-[#0c1222]/98 backdrop-blur-md p-1.5 shadow-2xl shadow-black/80"
                       >
                         <button
                           type="button"
@@ -240,20 +278,20 @@ export default function CreatorTable({
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-dark-border bg-white/[0.01]">
-        <div className="text-xs text-slate-400 pagination-info">
-          Showing <span className="text-slate-100 font-semibold">{startRecord}</span> to{' '}
-          <span className="text-slate-100 font-semibold">{endRecord}</span> of{' '}
-          <span className="text-slate-100 font-semibold">{total}</span> creators
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 border-t border-dark-border bg-white/[0.01]">
+        <div className="text-xs text-slate-400 font-medium pagination-info">
+          Showing <span className="text-slate-100 font-bold">{startRecord}</span> to{' '}
+          <span className="text-slate-100 font-bold">{endRecord}</span> of{' '}
+          <span className="text-slate-100 font-bold">{total}</span> creators
         </div>
 
         <div className="flex items-center gap-3">
           {/* Row limit selector */}
           <div className="flex items-center gap-2 mr-2">
-            <label htmlFor="limit-select" className="text-xs text-slate-400">Show</label>
+            <label htmlFor="limit-select" className="text-xs font-semibold text-slate-400">Show</label>
             <select
               id="limit-select"
-              className="bg-dark-input border border-dark-border rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-brand-500 cursor-pointer transition-all duration-300"
+              className="bg-[#0a0f19] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-brand-500 cursor-pointer transition-all duration-300 focus:shadow-[0_0_15px_rgba(99,102,241,0.06)]"
               value={limit}
               onChange={handleLimitChange}
             >
@@ -264,14 +302,15 @@ export default function CreatorTable({
           </div>
 
           {/* Page numbers navigation */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              className="h-8 px-3 rounded-lg text-xs font-semibold border border-white/5 bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 page-btn"
+              className="h-8 w-8 rounded-lg flex items-center justify-center border border-white/5 bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 page-btn"
               disabled={page === 1}
               onClick={() => handlePageChange(page - 1)}
+              aria-label="Previous page"
             >
-              Prev
+              <ChevronLeft size={14} />
             </button>
 
             {Array.from({ length: totalPages }).map((_, i) => {
@@ -306,11 +345,12 @@ export default function CreatorTable({
 
             <button
               type="button"
-              className="h-8 px-3 rounded-lg text-xs font-semibold border border-white/5 bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 page-btn"
+              className="h-8 w-8 rounded-lg flex items-center justify-center border border-white/5 bg-white/5 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 page-btn"
               disabled={page === totalPages}
               onClick={() => handlePageChange(page + 1)}
+              aria-label="Next page"
             >
-              Next
+              <ChevronRight size={14} />
             </button>
           </div>
         </div>

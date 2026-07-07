@@ -316,7 +316,7 @@
     "followerCount": 340000,
     "engagementRate": 3.3,
     "email": "yash.tech@example.com",
-    "status": "inactive",
+    "status": "active",
     "createdAt": "2026-03-22T10:30:00Z"
   },
   {
@@ -340,10 +340,3 @@
     "createdAt": "2026-03-26T08:50:00Z"
   }
 ]
-
-
-
-
-
-
-

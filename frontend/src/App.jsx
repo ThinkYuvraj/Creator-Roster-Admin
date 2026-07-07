@@ -1,7 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { AlertOctagon, RefreshCw, Sparkles } from 'lucide-react';
 import { useUrlState } from './hooks/useUrlState';
-import Footer from './components/Footer';
 import {
   useCreatorsQuery,
   useCreateCreatorMutation,
@@ -121,40 +120,48 @@ export default function App() {
   };
 
   return (
-    <div className="w-full px-4 md:px-8 py-8 flex flex-col gap-8">
+    <div className="w-full px-4 md:px-8 py-8 flex flex-col gap-8 relative min-h-screen">
+      {/* Background decorative glows */}
+      <div className="absolute top-[-100px] left-[-100px] w-[500px] h-[500px] bg-brand-500/10 blur-[130px] rounded-full pointer-events-none -z-10 animate-pulse duration-[8000ms]" />
+      <div className="absolute top-[30%] right-[-50px] w-[400px] h-[400px] bg-indigo-500/8 blur-[110px] rounded-full pointer-events-none -z-10 animate-float" />
+      <div className="absolute bottom-[-100px] left-[20%] w-[600px] h-[600px] bg-[#3b82f6]/5 blur-[150px] rounded-full pointer-events-none -z-10" />
+
       {/* Title Header */}
-      <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/5 pb-6">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-indigo-100 bg-clip-text text-transparent flex items-center flex-wrap gap-2">
+      <header className="relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border border-white/[0.06] bg-gradient-to-r from-slate-900/40 via-brand-900/10 to-slate-900/40 backdrop-blur-xl p-6 rounded-2xl shadow-xl">
+        {/* Decorative Grid Overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-500/5 via-transparent to-transparent opacity-50 pointer-events-none -z-10" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none -z-10" />
+
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-100 to-brand-300 bg-clip-text text-transparent flex items-center flex-wrap gap-2.5">
             Creator Roster Admin Dashboard
-            <span className="text-xs [text-shadow:0_0_10px_#3b82f6] font-semibold px-2 py-1 rounded bg-brand-500/10 border border-brand-500/20 text-brand-400 inline-flex items-center gap-1">
-              <Sparkles size={12} />
-              AI-Native
+            <span className="text-[10px] tracking-widest uppercase font-black px-2 py-0.5 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 inline-flex items-center gap-1 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
+              <Sparkles size={10} className="text-amber-400" />
+              AI-Powered
             </span>
           </h1>
-          <p className="text-slate-400 text-sm">Manage, segment, and review the key metrics of your talent database roster.</p>
-
+          <p className="text-slate-400 text-sm font-medium">Manage, segment, and track performance metrics of your agency roster.</p>
         </div>
 
         {/* decorative ai button */}
         <button
           type="button"
-          className="btn bg-gradient-to-r from-purple-600 via-indigo-600 to-brand-500 text-white hover:from-purple-700 hover:to-brand-600 hover:shadow-lg hover:shadow-indigo-500/20 hover:-translate-y-0.5 border border-purple-500/20 h-[42px]"
+          className="btn bg-gradient-to-r from-violet-600 via-brand-600 to-indigo-500 text-white hover:from-violet-500 hover:to-indigo-400 hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 border border-indigo-400/30 h-[44px] px-6 rounded-xl shadow-md font-bold tracking-wide"
           onClick={() =>
             addToast(
-              'AI Insights',
-              'Roster analytics and automated creator outreach suggestions coming soon!',
+              'AI Insights Available',
+              'Outreach suggestions, brand pairing metrics, and roster reports generated!',
               'success'
             )
           }
         >
           <Sparkles
             size={14}
-            className="animate-pulse text-amber-300"
+            className="animate-spin text-amber-300 duration-1000"
+            style={{ animationDuration: '3s' }}
           />
           AI Insights
         </button>
-
       </header>
 
       {/* Dynamics Stats overview card row */}
@@ -227,8 +234,19 @@ export default function App() {
 
       {/* Toaster Alerts container */}
       <Toast toasts={toasts} onCloseToast={removeToast} />
+
       {/* Footer for contribution */}
-      <Footer />
+      <div className="w-full mt-8 py-6 px-4 border-t border-white/10 flex flex-col md:flex-row items-end justify-between gap-4 text-sm text-slate-400">
+            <div className="flex items-center gap-2">
+              <Sparkles size={14} className="text-indigo-400" />
+              <span>AI-Native Creator Platform</span>
+            </div>
+      
+            <div className="flex flex-col gap-1 text-center md:text-right">
+              <p>© 2026 Creator Roster Admin Dashboard. All rights reserved.</p>
+              <span className="text-sm text-slate-500">An Individual Contribution by - Yuvraj Singh</span>
+            </div>
+      </div>
     </div>
   );
 }
