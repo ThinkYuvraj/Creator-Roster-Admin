@@ -1,0 +1,349 @@
+[
+  {
+    "id": "1783460250690",
+    "name": "Anirudh",
+    "niche": "fitness",
+    "followerCount": 89,
+    "engagementRate": 2,
+    "email": "Anirudh@gmail.com",
+    "status": "active",
+    "createdAt": "2026-07-07T21:37:30.690Z"
+  },
+  {
+    "id": "1783327108467",
+    "name": "Yuvraj singh",
+    "niche": "tech",
+    "followerCount": 6464499,
+    "engagementRate": 10,
+    "email": "thinkyuvraj@gmail.com",
+    "status": "active",
+    "createdAt": "2026-07-06T08:38:28.467Z"
+  },
+  {
+    "id": "1",
+    "name": "Priya Sharma",
+    "niche": "beauty",
+    "followerCount": 45200,
+    "engagementRate": 3.8,
+    "email": "priya@example.com",
+    "status": "active",
+    "createdAt": "2026-01-10T08:30:00Z"
+  },
+  {
+    "id": "2",
+    "name": "Rahul Verma",
+    "niche": "fitness",
+    "followerCount": 120000,
+    "engagementRate": 2.1,
+    "email": "rahul@example.com",
+    "status": "active",
+    "createdAt": "2026-01-15T09:15:00Z"
+  },
+  {
+    "id": "3",
+    "name": "Ananya Iyer",
+    "niche": "travel",
+    "followerCount": 8000,
+    "engagementRate": 6.4,
+    "email": "ananya@example.com",
+    "status": "active",
+    "createdAt": "2026-01-20T11:45:00Z"
+  },
+  {
+    "id": "4",
+    "name": "Karan Mehta",
+    "niche": "food",
+    "followerCount": 32000,
+    "engagementRate": 4.5,
+    "email": "karan@example.com",
+    "status": "inactive",
+    "createdAt": "2026-01-22T14:20:00Z"
+  },
+  {
+    "id": "5",
+    "name": "Sneha Kapoor",
+    "niche": "fashion",
+    "followerCount": 210000,
+    "engagementRate": 1.9,
+    "email": "sneha@example.com",
+    "status": "active",
+    "createdAt": "2026-01-25T16:10:00Z"
+  },
+  {
+    "id": "6",
+    "name": "Prateek Chabbra",
+    "niche": "tech",
+    "followerCount": 850000,
+    "engagementRate": 4.8,
+    "email": "pratek@gmail.com",
+    "status": "active",
+    "createdAt": "2026-02-01T10:00:00Z"
+  },
+  {
+    "id": "7",
+    "name": "Aditi Malhotra",
+    "niche": "beauty",
+    "followerCount": 67000,
+    "engagementRate": 5.2,
+    "email": "aditi.beauty@example.com",
+    "status": "active",
+    "createdAt": "2026-02-03T11:30:00Z"
+  },
+  {
+    "id": "8",
+    "name": "Arjun Khanna",
+    "niche": "fitness",
+    "followerCount": 450000,
+    "engagementRate": 3.1,
+    "email": "arjun.fitness@example.com",
+    "status": "active",
+    "createdAt": "2026-02-05T13:00:00Z"
+  },
+  {
+    "id": "9",
+    "name": "Meera Nair",
+    "niche": "travel",
+    "followerCount": 25000,
+    "engagementRate": 7.8,
+    "email": "meera.travels@example.com",
+    "status": "inactive",
+    "createdAt": "2026-02-08T08:15:00Z"
+  },
+  {
+    "id": "10",
+    "name": "Rohan Bhatia",
+    "niche": "food",
+    "followerCount": 98000,
+    "engagementRate": 4.2,
+    "email": "rohan.eats@example.com",
+    "status": "active",
+    "createdAt": "2026-02-10T12:00:00Z"
+  },
+  {
+    "id": "11",
+    "name": "Ishita Kapoor",
+    "niche": "fashion",
+    "followerCount": 1200000,
+    "engagementRate": 5.9,
+    "email": "ishita.style@example.com",
+    "status": "active",
+    "createdAt": "2026-02-12T15:45:00Z"
+  },
+  {
+    "id": "12",
+    "name": "Kunal Verma",
+    "niche": "tech",
+    "followerCount": 50000,
+    "engagementRate": 9.1,
+    "email": "kunal.tech@example.com",
+    "status": "active",
+    "createdAt": "2026-02-14T09:00:00Z"
+  },
+  {
+    "id": "13",
+    "name": "Riya Choudhary",
+    "niche": "beauty",
+    "followerCount": 180000,
+    "engagementRate": 2.7,
+    "email": "riya.glow@example.com",
+    "status": "inactive",
+    "createdAt": "2026-02-16T17:20:00Z"
+  },
+  {
+    "id": "14",
+    "name": "Vikram Singh",
+    "niche": "fitness",
+    "followerCount": 3500000,
+    "engagementRate": 6.8,
+    "email": "vikram.fit@example.com",
+    "status": "active",
+    "createdAt": "2026-02-18T14:30:00Z"
+  },
+  {
+    "id": "15",
+    "name": "Kabir Mehta",
+    "niche": "travel",
+    "followerCount": 15000,
+    "engagementRate": 5.5,
+    "email": "kabir.explores@example.com",
+    "status": "active",
+    "createdAt": "2026-02-20T10:10:00Z"
+  },
+  {
+    "id": "16",
+    "name": "Aarav Kulkarni",
+    "niche": "food",
+    "followerCount": 8500000,
+    "engagementRate": 4.1,
+    "email": "aarav.kitchen@example.com",
+    "status": "active",
+    "createdAt": "2026-02-22T11:55:00Z"
+  },
+  {
+    "id": "17",
+    "name": "Tanya Arora",
+    "niche": "fashion",
+    "followerCount": 9400000,
+    "engagementRate": 3.4,
+    "email": "tanya.fashion@example.com",
+    "status": "active",
+    "createdAt": "2026-02-24T16:00:00Z"
+  },
+  {
+    "id": "18",
+    "name": "Devansh Gupta",
+    "niche": "tech",
+    "followerCount": 4200000,
+    "engagementRate": 7.2,
+    "email": "devansh.tech@example.com",
+    "status": "active",
+    "createdAt": "2026-02-26T13:15:00Z"
+  },
+  {
+    "id": "19",
+    "name": "Sana Mirza",
+    "niche": "beauty",
+    "followerCount": 5000000,
+    "engagementRate": 1.8,
+    "email": "sana.beauty@example.com",
+    "status": "active",
+    "createdAt": "2026-02-28T09:40:00Z"
+  },
+  {
+    "id": "20",
+    "name": "Aditya Rana",
+    "niche": "fitness",
+    "followerCount": 620000,
+    "engagementRate": 4.9,
+    "email": "aditya.training@example.com",
+    "status": "active",
+    "createdAt": "2026-03-02T08:00:00Z"
+  },
+  {
+    "id": "21",
+    "name": "Neel Joshi",
+    "niche": "travel",
+    "followerCount": 380000,
+    "engagementRate": 3.7,
+    "email": "neel.travels@example.com",
+    "status": "active",
+    "createdAt": "2026-03-04T12:30:00Z"
+  },
+  {
+    "id": "22",
+    "name": "Manav Sethi",
+    "niche": "food",
+    "followerCount": 1500000,
+    "engagementRate": 2.8,
+    "email": "manav.cooks@example.com",
+    "status": "inactive",
+    "createdAt": "2026-03-06T14:45:00Z"
+  },
+  {
+    "id": "23",
+    "name": "Anushka Bansal",
+    "niche": "fashion",
+    "followerCount": 2900000,
+    "engagementRate": 5.1,
+    "email": "anushka.style@example.com",
+    "status": "active",
+    "createdAt": "2026-03-08T15:20:00Z"
+  },
+  {
+    "id": "24",
+    "name": "Harsh Vardhan",
+    "niche": "tech",
+    "followerCount": 1800000,
+    "engagementRate": 6.3,
+    "email": "harsh.tech@example.com",
+    "status": "active",
+    "createdAt": "2026-03-10T10:10:00Z"
+  },
+  {
+    "id": "25",
+    "name": "Simran Kaur",
+    "niche": "beauty",
+    "followerCount": 110000,
+    "engagementRate": 8.5,
+    "email": "simran.beauty@example.com",
+    "status": "active",
+    "createdAt": "2026-03-12T11:00:00Z"
+  },
+  {
+    "id": "26",
+    "name": "Pranav Desai",
+    "niche": "fitness",
+    "followerCount": 890000,
+    "engagementRate": 3.9,
+    "email": "pranav.fit@example.com",
+    "status": "active",
+    "createdAt": "2026-03-14T09:30:00Z"
+  },
+  {
+    "id": "27",
+    "name": "Nandini Rao",
+    "niche": "travel",
+    "followerCount": 140000,
+    "engagementRate": 7.4,
+    "email": "nandini.explores@example.com",
+    "status": "active",
+    "createdAt": "2026-03-16T13:40:00Z"
+  },
+  {
+    "id": "28",
+    "name": "Siddharth Jain",
+    "niche": "food",
+    "followerCount": 750000,
+    "engagementRate": 5.6,
+    "email": "siddharth.food@example.com",
+    "status": "active",
+    "createdAt": "2026-03-18T16:00:00Z"
+  },
+  {
+    "id": "29",
+    "name": "Avni Oberoi",
+    "niche": "fashion",
+    "followerCount": 5800000,
+    "engagementRate": 4.2,
+    "email": "avni.fashion@example.com",
+    "status": "active",
+    "createdAt": "2026-03-20T15:50:00Z"
+  },
+  {
+    "id": "30",
+    "name": "Yash Malhotra",
+    "niche": "tech",
+    "followerCount": 340000,
+    "engagementRate": 3.3,
+    "email": "yash.tech@example.com",
+    "status": "inactive",
+    "createdAt": "2026-03-22T10:30:00Z"
+  },
+  {
+    "id": "31",
+    "name": "Kritika Sharma",
+    "niche": "beauty",
+    "followerCount": 1400000,
+    "engagementRate": 5.9,
+    "email": "kritika.makeup@example.com",
+    "status": "active",
+    "createdAt": "2026-03-24T12:00:00Z"
+  },
+  {
+    "id": "32",
+    "name": "Naman Rathore",
+    "niche": "fitness",
+    "followerCount": 230000,
+    "engagementRate": 4.1,
+    "email": "naman.rathore@example.com",
+    "status": "inactive",
+    "createdAt": "2026-03-26T08:50:00Z"
+  }
+]
+
+
+
+
+
+
+
