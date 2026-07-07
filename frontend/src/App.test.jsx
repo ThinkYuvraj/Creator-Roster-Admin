@@ -56,7 +56,7 @@ describe('App', () => {
 
     renderApp();
 
-    expect(screen.getByRole('heading', { name: /creator directory admin/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /creator roster admin dashboard/i })).toBeInTheDocument();
     expect(await screen.findByText('Sarah Jenkins')).toBeInTheDocument();
     expect(screen.getByText('sarah@example.com')).toBeInTheDocument();
 
