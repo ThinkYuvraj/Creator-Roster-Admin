@@ -7,15 +7,18 @@ An agency CRM talent/influencer dashboard for managing, filtering, and tracking 
 The project has been restructured for clean isolation between the frontend codebase and the mock backend server:
 ```text
 creator-directory/
-├── frontend/             # React + Vite application
-│   ├── src/              # Components, hooks, utilities, and styling
-│   ├── public/           # Client assets
-│   ├── index.html        # Main entry HTML template
-│   └── vite.config.js    # Vite configuration (proxies /api to http://localhost:4001)
-├── mock-server.js        # Mock Express API server (port 4001)
-├── seed.json             # Seed database containing creator profiles
-├── package.json          # Root scripts to orchestrate the dev servers
-└── README.md             # Documentation
+├── frontend/               # React + Vite application
+│   ├── src/                # Components, hooks, utilities, and styling
+│   ├── public/             # Client assets
+│   ├── index.html          # Main entry HTML template
+│   ├── vite.config.js      # Vite config (proxies /api → http://localhost:4001, strips /api prefix)
+│   ├── tailwind.config.js  # TailwindCSS theme and content configuration
+│   └── postcss.config.js   # PostCSS plugins (Tailwind, Autoprefixer)
+├── mock-server.js          # Mock Express API server (port 4001)
+├── seed.json               # Seed database containing creator profiles
+├── vercel.json             # Vercel deployment configuration
+├── package.json            # Root scripts to orchestrate the dev servers
+└── README.md               # Documentation
 ```
 
 ---
@@ -25,6 +28,7 @@ creator-directory/
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18+)
 - [npm](https://www.npmjs.com/) (v9+)
+- [React](https://react.dev/) (v19)
 
 ### Installation
 
@@ -53,6 +57,20 @@ npm.cmd run dev
 - **Mock API Server**: Running on [http://localhost:4001](http://localhost:4001)
 - **Frontend Dashboard**: Accessible on [http://localhost:5173](http://localhost:5173)
 
+> **Note:** The Vite dev server proxies all `/api/*` requests to `http://localhost:4001` and **strips the `/api` prefix** before forwarding. For example, a frontend request to `/api/creators` hits the mock server at `/creators`.
+
+### Running Tests
+
+The frontend includes unit tests powered by [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/):
+
+```bash
+# Run tests once
+npm test --prefix frontend
+
+# Run tests in watch mode
+npm run test:watch --prefix frontend
+```
+
 ### Building for Production
 
 To verify or compile a production bundle of the React app:
@@ -63,17 +81,29 @@ npm run build
 npm.cmd run build
 ```
 
+### Deploying to Vercel
+
+The project includes a [`vercel.json`](vercel.json) that configures Vercel to:
+- Install dependencies from the `frontend/` directory
+- Build the Vite app via `npm run build --prefix frontend`
+- Serve the output from `frontend/dist`
+
+> **Note:** The Vercel deployment only covers the static frontend. The mock Express server is for local development only — a real production API would need to be hosted separately.
+
 ---
 
 ## Architecture Notes
 
-### 1. Choice of Mock API
+### 1. Styling with TailwindCSS
+The frontend uses [TailwindCSS v3](https://tailwindcss.com/) for utility-first styling, configured via `tailwind.config.js` and processed through PostCSS with Autoprefixer. Custom design tokens (colors, spacing, etc.) are extended in the Tailwind config to match the dashboard's visual identity.
+
+### 2. Choice of Mock API
 We chose **Option A (Express mock server)** for the API layer:
 - It runs as a true independent service, mimicking real-world network requests over a Vite proxy.
 - Handles backend pagination, string/numeric sorting, tag filtering, and dynamic statistic calculations cleanly.
 - Implements a short artificial delay (400ms) to make loading/skeleton states visible.
 
-### 2. Query-Key Strategy
+### 3. Query-Key Strategy
 We use TanStack Query (React Query) to manage state synchronization:
 ```javascript
 queryKey: ['creators', filters]
@@ -83,7 +113,7 @@ The active `filters` (composed of page, limit, niche, minFollowers, maxFollowers
 - It automatically handles fetching the matching subset from the backend.
 - Page transitions keep displaying previous page records smoothly during the request using `placeholderData: (previousData) => previousData`.
 
-### 3. Cache Invalidation & Mutations
+### 4. Cache Invalidation & Mutations
 - **Optimistic Updates**: For `create`, `update`, and `delete` operations, we immediately update the local query cache for the active filters to provide a snappier interface:
   - Adding a creator prepends a temporary row and increases the count/aggregate stats.
   - Editing a creator updates the attributes and recalculates reach/engagement stats.
@@ -91,7 +121,7 @@ The active `filters` (composed of page, limit, niche, minFollowers, maxFollowers
 - **Error Rollback**: If a server mutation fails, the cache rolls back to the previous snapshot stored in the mutation's context.
 - **Server Sync**: In all cases, `onSettled` calls `queryClient.invalidateQueries({ queryKey: ['creators'] })` to ensure the client is synced with the latest database records.
 
-### 4. URL Parameter Synchronization
+### 5. URL Parameter Synchronization
 Filters, search terms, and sort orders are persisted directly in the browser URL query string.
 - Sharing the dashboard link preserves the current active filters, search criteria, and pagination.
 - Changing a filter (like Niche or Search) resets the active page parameter to `1` automatically, preventing empty views.
@@ -108,3 +138,4 @@ Filters, search terms, and sort orders are persisted directly in the browser URL
 - **Advanced Field Validations**: Add server-side validation messages and hook them to the frontend forms.
 - **Bulk Selection & Actions**: Allow deleting multiple creators simultaneously or exporting selected subsets to CSV.
 - **Performance Optimizations**: Implement infinite scrolling/virtualized rows for super large creator pools if client-side rendering becomes bottlenecked.
+
