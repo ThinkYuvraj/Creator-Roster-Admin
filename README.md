@@ -98,13 +98,13 @@ The project includes a [`vercel.json`](vercel.json) that configures Vercel to:
 The frontend uses [TailwindCSS v3](https://tailwindcss.com/) for utility-first styling, configured via `tailwind.config.js` and processed through PostCSS with Autoprefixer. Custom design tokens (colors, spacing, etc.) are extended in the Tailwind config to match the dashboard's visual identity.
 
 ### 2. Choice of Mock API
-We chose **Option A (Express mock server)** for the API layer:
+I chose **Option A (Express mock server)** for the API layer:
 - It runs as a true independent service, mimicking real-world network requests over a Vite proxy.
 - Handles backend pagination, string/numeric sorting, tag filtering, and dynamic statistic calculations cleanly.
 - Implements a short artificial delay (400ms) to make loading/skeleton states visible.
 
 ### 3. Query-Key Strategy
-We use TanStack Query (React Query) to manage state synchronization:
+I use TanStack Query (React Query) to manage state synchronization:
 ```javascript
 queryKey: ['creators', filters]
 ```
@@ -114,7 +114,7 @@ The active `filters` (composed of page, limit, niche, minFollowers, maxFollowers
 - Page transitions keep displaying previous page records smoothly during the request using `placeholderData: (previousData) => previousData`.
 
 ### 4. Cache Invalidation & Mutations
-- **Optimistic Updates**: For `create`, `update`, and `delete` operations, we immediately update the local query cache for the active filters to provide a snappier interface:
+- **Optimistic Updates**: For `create`, `update`, and `delete` operations, I immediately update the local query cache for the active filters to provide a snappier interface:
   - Adding a creator prepends a temporary row and increases the count/aggregate stats.
   - Editing a creator updates the attributes and recalculates reach/engagement stats.
   - Deleting a creator filters out the row and decrements stats.
@@ -129,7 +129,7 @@ Filters, search terms, and sort orders are persisted directly in the browser URL
 ---
 
 ## Ambiguities & Assumptions
-- **Followers & Engagement Rate representation**: The spec states `engagementRate` is a percentage (0-100) and `followerCount` is a number. We format follower counts dynamically in the table (e.g. `45.2K` or `1.2M`) and calculate total follower reach and average engagement rate dynamically on the server based on the filtered results.
+- **Followers & Engagement Rate representation**: The spec states `engagementRate` is a percentage (0-100) and `followerCount` is a number. I format follower counts dynamically in the table (e.g. `45.2K` or `1.2M`) and calculate total follower reach and average engagement rate dynamically on the server based on the filtered results.
 - **Input Validation**: Required fields (Name, Niche, Email) are validated client-side in the side panel before sending requests. If a required field is empty or email format is invalid, submission is blocked and clean inline warnings are shown.
 
 ---
