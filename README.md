@@ -138,4 +138,5 @@ Filters, search terms, and sort orders are persisted directly in the browser URL
 - **Advanced Field Validations**: Add server-side validation messages and hook them to the frontend forms.
 - **Bulk Selection & Actions**: Allow deleting multiple creators simultaneously or exporting selected subsets to CSV.
 - **Performance Optimizations**: Implement infinite scrolling/virtualized rows for super large creator pools if client-side rendering becomes bottlenecked.
+- Extending to full stack application
 
