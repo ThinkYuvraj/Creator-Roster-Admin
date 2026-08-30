@@ -1,4 +1,4 @@
-# Creator Roster Admin Dashboard
+# Creator Roster Dashboard
 
 **Frontend Project:** An agency CRM talent/influencer dashboard for managing, filtering, and tracking creator profiles and performance metrics.
 
