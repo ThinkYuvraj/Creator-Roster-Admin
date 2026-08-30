@@ -1,6 +1,6 @@
 # Creator Roster Admin Dashboard
 
-An agency CRM talent/influencer dashboard for managing, filtering, and tracking creator profiles and metrics.
+**Frontend Project:** An agency CRM talent/influencer dashboard for managing, filtering, and tracking creator profiles and performance metrics.
 
 ## Folder Structure
 
