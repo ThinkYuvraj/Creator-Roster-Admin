@@ -29,7 +29,7 @@ creator-directory/
 - [Node.js](https://nodejs.org/) (v18+)
 - [npm](https://www.npmjs.com/) (v9+)
 - [React](https://react.dev/) (v19)
-- [TanStack Query]
+- TanStack Query
 
 ### Installation
 
